@@ -8,6 +8,7 @@ O projeto foi pensado para funcionar sem GPU dedicada, com desempenho melhor em 
 
 - Linux Mint Live com Cinnamon.
 - Launcher gráfico simples para abrir as ferramentas.
+- Menu Mintia Agents com OpenManus, Hermes Agent e DeerFlow, disponível no desktop e no modo texto.
 - Qwen2.5-Coder 7B em GGUF para texto e programação.
 - SD-Turbo via `stable-diffusion.cpp` para imagens 512×512.
 - Wan2.1 T2V 1.3B para vídeos curtos em 480p.
@@ -49,6 +50,7 @@ No Linux Mint, o driver NVIDIA deve estar instalado no sistema usado para execut
 4. Inicie pelo USB e abra `Mintia Workstation` no menu.
 5. Execute `Mintia Workstation → Baixar modelos` antes do primeiro uso.
 6. Os modelos ficam em `~/Mintia/models` ou na partição de dados detectada.
+7. Abra **Mintia Agents** para instalar e escolher OpenManus, Hermes Agent ou DeerFlow. Os agentes ficam persistentes em `IA_DATA/agents` ou `~/Mintia/agents`.
 
 Também é possível executar os scripts diretamente:
 
@@ -57,6 +59,7 @@ bash /opt/ia/baixar_modelos.sh
 bash /opt/ia/codigo.sh
 bash /opt/ia/imagem.sh "um laboratório futurista, iluminação cinematográfica"
 bash /opt/ia/video.sh "uma paisagem montanhosa ao amanhecer"
+bash /opt/ia/agents/manager.sh
 ```
 
 ## Build local

@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+AGENT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "$AGENT_DIR/../common.sh"
+
+AGENTS_ROOT="${MINTIA_AGENTS_ROOT:-$DATA_ROOT/agents}"
+AGENTS_SRC="$AGENTS_ROOT/src"
+AGENTS_VENV="$AGENTS_ROOT/venvs"
+AGENTS_CONFIG="$AGENTS_ROOT/config"
+export LOCAL_LLM_BASE_URL="${MINTIA_LLM_BASE_URL:-http://127.0.0.1:8080/v1}"
+export LOCAL_LLM_MODEL="${MINTIA_LLM_MODEL:-qwen2.5-coder}"
+
+mkdir -p "$AGENTS_SRC" "$AGENTS_VENV" "$AGENTS_CONFIG"
+if [[ -f "$AGENTS_CONFIG/mintia.env" ]]; then
+  # shellcheck disable=SC1090
+  source "$AGENTS_CONFIG/mintia.env"
+fi
+
+agent_log() { printf '[Mintia Agents] %s\n' "$*"; }
+agent_warn() { printf '[Mintia Agents][aviso] %s\n' "$*" >&2; }
+agent_die() { printf '[Mintia Agents][erro] %s\n' "$*" >&2; exit 1; }
+
+agent_python() {
+  local name="$1"; shift
+  local python="$AGENTS_VENV/$name/bin/python"
+  [[ -x "$python" ]] || agent_die "Ambiente do agente '$name' não instalado. Use 'Instalar/atualizar agentes'."
+  "$python" "$@"
+}
+
+agent_repo() {
+  local name="$1"
+  printf '%s/%s\n' "$AGENTS_SRC" "$name"
+}
+
+agent_status() {
+  local name="$1" repo
+  repo="$(agent_repo "$name")"
+  if [[ -d "$repo" ]]; then
+    printf 'instalado em %s' "$repo"
+  else
+    printf 'não instalado'
+  fi
+}
+
+ensure_config_dir() { mkdir -p "$AGENTS_CONFIG"; }
