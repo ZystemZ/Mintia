@@ -5,6 +5,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/common.sh"
 
 command -v curl >/dev/null 2>&1 || die "curl é necessário."
+sync_offline_models
 mkdir -p "$MODEL_ROOT/code" "$MODEL_ROOT/image" "$MODEL_ROOT/video/diffusion_models" "$MODEL_ROOT/video/vae" "$MODEL_ROOT/video/text_encoders"
 
 need_space_gib=18
@@ -27,4 +28,5 @@ fetch "${WAN_DIFFUSION_URL:-https://huggingface.co/samuelchristlie/Wan2.1-T2V-1.
 fetch "${WAN_T5_URL:-https://huggingface.co/off-grid-ai/Video-Companions-GGUF/resolve/main/umt5-xxl-encoder-Q4_K_M.gguf}" "$MODEL_ROOT/video/text_encoders/umt5-xxl-encoder-Q4_K_M.gguf"
 fetch "${WAN_VAE_URL:-https://huggingface.co/off-grid-ai/Video-Companions-GGUF/resolve/main/wan_2.1_vae.safetensors}" "$MODEL_ROOT/video/vae/wan_2.1_vae.safetensors"
 
-log "Modelos baixados em: $MODEL_ROOT"
+log "Modelos ativos em: $MODEL_ROOT"
+log "Também é possível copiar pesos pelo Windows para: $OFFLINE_MODEL_ROOT"

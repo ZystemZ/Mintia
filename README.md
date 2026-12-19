@@ -51,6 +51,7 @@ No Linux Mint, o driver NVIDIA deve estar instalado no sistema usado para execut
 5. Execute `Mintia Workstation → Baixar modelos` antes do primeiro uso.
 6. Os modelos ficam em `~/Mintia/models` ou na partição de dados detectada.
 7. Abra **Mintia Agents** para instalar e escolher OpenManus, Hermes Agent ou DeerFlow. Os agentes ficam persistentes em `IA_DATA/agents` ou `~/Mintia/agents`.
+8. Pelo Windows, copie os pesos para `IA_DATA/MODELS_OFFLINE`; ao iniciar o Mintia eles serão copiados automaticamente para a área principal `models`.
 
 Também é possível executar os scripts diretamente:
 

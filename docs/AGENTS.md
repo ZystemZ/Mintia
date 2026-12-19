@@ -8,6 +8,8 @@ O Mintia inclui um menu central para abrir OpenManus, Hermes Agent e DeerFlow. O
 
 Os projetos e ambientes ficam fora da ISO, em `IA_DATA/agents` quando a partição de dados for detectada, ou em `~/Mintia/agents` como fallback. Assim, a ISO permanece inicializável e os agentes podem ser atualizados sem remasterizar o sistema.
 
+Os pesos dos modelos podem ser copiados diretamente pelo Windows para `IA_DATA/MODELS_OFFLINE`. Ao iniciar qualquer ferramenta do Mintia, essa pasta é sincronizada incrementalmente para `IA_DATA/models` (ou `~/Mintia/models`). A estrutura de subpastas é preservada, por exemplo `MODELS_OFFLINE/code/modelo.gguf` vira `models/code/modelo.gguf`.
+
 ## Primeira execução
 
 1. Abra **Mintia Agents**.

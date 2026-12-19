@@ -21,10 +21,11 @@ while true; do
   clear
   printf '\n=== Mintia Agents — agentes locais ===\n\n'
   printf 'Dados e projetos: %s\n' "$DATA_ROOT"
-  printf 'Endpoint LLM padrão: %s\n\n' "$LOCAL_LLM_BASE_URL"
-  printf '1) OpenManus       (%s)\n' "$(agent_status openmanus)"
-  printf '2) Hermes Agent    (%s)\n' "$(agent_status hermes)"
-  printf '3) DeerFlow       (%s)\n' "$(agent_status deerflow)"
+  printf 'Servidor LLM local: %s\n' "$LOCAL_LLM_BASE_URL"
+  printf 'Endereços dos agentes: OpenManus=%s | Hermes=%s | DeerFlow=%s\n\n' "$OPENMANUS_URL" "$HERMES_URL" "$DEERFLOW_URL"
+  printf '1) OpenManus       [%s] (%s)\n' "$OPENMANUS_URL" "$(agent_status openmanus)"
+  printf '2) Hermes Agent    [%s] (%s)\n' "$HERMES_URL" "$(agent_status hermes)"
+  printf '3) DeerFlow       [%s] (%s)\n' "$DEERFLOW_URL" "$(agent_status deerflow)"
   printf '4) Instalar/atualizar agentes\n'
   printf '5) Configurar endpoint/modelo local\n'
   printf '6) Abrir diretório IA_DATA\n'
