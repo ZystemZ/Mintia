@@ -1,0 +1,39 @@
+# Large binaries and model weights
+*.iso
+*.img
+*.squashfs
+*.gguf
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.bin
+*.dat
+*.llamafile
+
+# Runtime data
+models/
+outputs/
+cache/
+logs/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+*.avi
+
+# Local build artifacts
+build/
+dist/
+work/
+rootfs/
+iso/*.sha256
+
+# Editor and OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/
+.idea/
