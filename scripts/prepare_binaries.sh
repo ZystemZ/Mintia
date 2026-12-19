@@ -3,6 +3,7 @@ set -Eeuo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="$ROOT/work/sources"
 OUT="$ROOT/ia/bin"
+JOBS="${MINTIA_BUILD_JOBS:-1}"
 mkdir -p "$SRC" "$OUT"
 
 cmake_build() {
@@ -14,7 +15,7 @@ cmake_build() {
     git -C "$SRC/$name" submodule update --init --depth 1
   fi
   cmake -S "$SRC/$name" -B "$SRC/$name/build" -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF
-  cmake --build "$SRC/$name/build" --config Release -j"$(nproc)" --target "$target"
+  cmake --build "$SRC/$name/build" --config Release -j"$JOBS" --target "$target"
   cp -f "$SRC/$name/build/bin/$output" "$OUT/$output"
   chmod 0755 "$OUT/$output"
 }
