@@ -8,7 +8,7 @@ O projeto foi pensado para funcionar sem GPU dedicada, com desempenho melhor em 
 
 - Linux Mint Live com Cinnamon.
 - Launcher gráfico simples para abrir as ferramentas.
-- Menu Mintia Agents com OpenManus, Hermes Agent e DeerFlow, disponível no desktop e no modo texto.
+- Menu Mintia Agents com OpenManus, Hermes Agent e DeerFlow, disponível no desktop e no modo texto, com fontes e runtimes embutidos offline.
 - Qwen2.5-Coder 7B em GGUF para texto e programação.
 - SD-Turbo via `stable-diffusion.cpp` para imagens 512×512.
 - Wan2.1 T2V 1.3B para vídeos curtos em 480p.
@@ -44,13 +44,13 @@ No Linux Mint, o driver NVIDIA deve estar instalado no sistema usado para execut
 
 ## Uso rápido
 
-1. Baixe a ISO publicada em uma Release ou gere-a pelo workflow manual.
+1. Baixe os volumes RAR4 publicados em uma Release (`Mintia.iso.rar`, `Mintia.iso.r00`, `Mintia.iso.r01`) e extraia a ISO no Windows com WinRAR ou 7-Zip, mantendo todos na mesma pasta.
 2. Grave a ISO em um USB com Ventoy.
 3. Crie a persistência ext4 conforme a documentação de Ventoy e mantenha cerca de 8 GiB para configurações.
 4. Inicie pelo USB e abra `Mintia Workstation` no menu.
 5. Execute `Mintia Workstation → Baixar modelos` antes do primeiro uso.
 6. Os modelos ficam em `~/Mintia/models` ou na partição de dados detectada.
-7. Abra **Mintia Agents** para instalar e escolher OpenManus, Hermes Agent ou DeerFlow. Os agentes ficam persistentes em `IA_DATA/agents` ou `~/Mintia/agents`.
+7. Abra **Mintia Agents** para escolher OpenManus, Hermes Agent ou DeerFlow; os runtimes já estão na ISO. Atualizações opcionais ficam persistentes em `IA_DATA/agents` ou `~/Mintia/agents`.
 8. Pelo Windows, copie os pesos para `IA_DATA/MODELS_OFFLINE`; ao iniciar o Mintia eles serão copiados automaticamente para a área principal `models`.
 
 Também é possível executar os scripts diretamente:

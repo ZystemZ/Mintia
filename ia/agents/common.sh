@@ -5,8 +5,14 @@ AGENT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 source "$AGENT_DIR/../common.sh"
 
 AGENTS_ROOT="${MINTIA_AGENTS_ROOT:-$DATA_ROOT/agents}"
-AGENTS_SRC="$AGENTS_ROOT/src"
-AGENTS_VENV="$AGENTS_ROOT/venvs"
+BUNDLED_AGENTS_ROOT="$MINTIA_ROOT"
+if [[ -d "$BUNDLED_AGENTS_ROOT/agents-src" ]]; then
+  AGENTS_SRC="$BUNDLED_AGENTS_ROOT/agents-src"
+  AGENTS_VENV="$BUNDLED_AGENTS_ROOT/agents-venv"
+else
+  AGENTS_SRC="$AGENTS_ROOT/src"
+  AGENTS_VENV="$AGENTS_ROOT/venvs"
+fi
 AGENTS_CONFIG="$AGENTS_ROOT/config"
 export LOCAL_LLM_BASE_URL="${MINTIA_LLM_BASE_URL:-http://127.0.0.1:8080/v1}"
 export LOCAL_LLM_MODEL="${MINTIA_LLM_MODEL:-qwen2.5-coder}"
