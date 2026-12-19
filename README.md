@@ -71,7 +71,7 @@ MINT_ISO_URL="URL_DA_ISO_OFICIAL_DO_LINUX_MINT" sudo -E bash scripts/build_iso_l
 
 O workflow `build-iso.yml` recebe a URL da ISO e um SHA256 opcional por `workflow_dispatch`. Isso evita fixar uma versão de Mint que envelheça sem atualização.
 
-Durante o workflow, `scripts/prepare_binaries.sh` compila `llama-server` e `sd-cli` dentro do runner. Os executáveis entram em `/opt/ia/bin` na ISO. O primeiro build pode levar vários minutos.
+Durante o workflow, `scripts/prepare_binaries.sh` baixa releases pré-compiladas de `stable-diffusion.cpp` e `llamafile` para evitar picos de memória. Os executáveis entram em `/opt/ia/bin` na ISO. A compilação a partir do código-fonte continua disponível com `MINTIA_PREBUILT=0`.
 
 ## Licenças e modelos
 

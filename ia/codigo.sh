@@ -10,4 +10,8 @@ llama_server="$(find_executable llama-server || find_executable llamafile || tru
 show_hardware
 log "Servidor de programação em http://127.0.0.1:8080"
 log "Use Ctrl+C para encerrar."
-run_from_noexec "$llama_server" -m "$MODEL" -c 8192 --host 127.0.0.1 --port 8080 --jinja --cont-batching
+if [[ "$(basename "$llama_server")" == "llamafile" ]]; then
+  run_from_noexec "$llama_server" --server -m "$MODEL" -c 8192 --host 127.0.0.1 --port 8080
+else
+  run_from_noexec "$llama_server" -m "$MODEL" -c 8192 --host 127.0.0.1 --port 8080 --jinja --cont-batching
+fi
