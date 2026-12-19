@@ -20,11 +20,11 @@ fetch() {
 
 # O repositório oficial pode publicar arquivos GGUF divididos. Defina QWEN_URL
 # para um espelho/arquivo único compatível se a versão escolhida for particionada.
-qwen_url="${QWEN_URL:-https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf?download=true}"
+qwen_url="${QWEN_URL:-https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf}"
 fetch "$qwen_url" "$MODEL_ROOT/code/qwen2.5-coder-7b-instruct-q4_k_m.gguf"
-fetch "${SD_TURBO_URL:-https://huggingface.co/stabilityai/sd-turbo/resolve/main/sd_turbo.safetensors?download=true}" "$MODEL_ROOT/image/sd_turbo.safetensors"
-fetch "${WAN_DIFFUSION_URL:-https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors?download=true}" "$MODEL_ROOT/video/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors"
-fetch "${WAN_VAE_URL:-https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors?download=true}" "$MODEL_ROOT/video/vae/wan_2.1_vae.safetensors"
-fetch "${WAN_T5_URL:-https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/main/umt5-xxl-encoder-Q8_0.gguf?download=true}" "$MODEL_ROOT/video/text_encoders/umt5-xxl-encoder-Q8_0.gguf"
+fetch "${SD_TURBO_URL:-https://huggingface.co/stabilityai/sd-turbo/resolve/main/sd_turbo.safetensors}" "$MODEL_ROOT/image/sd_turbo.safetensors"
+fetch "${WAN_DIFFUSION_URL:-https://huggingface.co/samuelchristlie/Wan2.1-T2V-1.3B-GGUF/resolve/main/Wan2.1-T2V-1.3B-Q4_K_M.gguf}" "$MODEL_ROOT/video/diffusion_models/Wan2.1-T2V-1.3B-Q4_K_M.gguf"
+fetch "${WAN_T5_URL:-https://huggingface.co/off-grid-ai/Video-Companions-GGUF/resolve/main/umt5-xxl-encoder-Q4_K_M.gguf}" "$MODEL_ROOT/video/text_encoders/umt5-xxl-encoder-Q4_K_M.gguf"
+fetch "${WAN_VAE_URL:-https://huggingface.co/off-grid-ai/Video-Companions-GGUF/resolve/main/wan_2.1_vae.safetensors}" "$MODEL_ROOT/video/vae/wan_2.1_vae.safetensors"
 
 log "Modelos baixados em: $MODEL_ROOT"
