@@ -10,6 +10,9 @@ cmake_build() {
   local name
   name="$(basename "$repo" .git)"
   if [[ ! -d "$SRC/$name" ]]; then git clone --depth 1 "$repo" "$SRC/$name"; fi
+  if [[ -f "$SRC/$name/.gitmodules" ]]; then
+    git -C "$SRC/$name" submodule update --init --depth 1
+  fi
   cmake -S "$SRC/$name" -B "$SRC/$name/build" -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF
   cmake --build "$SRC/$name/build" --config Release -j"$(nproc)" --target "$target"
   cp -f "$SRC/$name/build/bin/$output" "$OUT/$output"
