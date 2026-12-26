@@ -6,7 +6,14 @@ source "$AGENT_DIR/../common.sh"
 
 AGENTS_ROOT="${MINTIA_AGENTS_ROOT:-$DATA_ROOT/agents}"
 BUNDLED_AGENTS_ROOT="$MINTIA_ROOT"
-if [[ -d "$BUNDLED_AGENTS_ROOT/agents-src" ]]; then
+if [[ "${MINTIA_PERSISTENT_AGENTS:-}" == 1 || -f "$AGENTS_ROOT/.python313-ready" ]]; then
+  if [[ -d "$AGENTS_ROOT/src" && -n "$(find "$AGENTS_ROOT/src" -mindepth 1 -maxdepth 1 -type d -print -quit 2>/dev/null)" ]]; then
+    AGENTS_SRC="$AGENTS_ROOT/src"
+  else
+    AGENTS_SRC="$BUNDLED_AGENTS_ROOT/agents-src"
+  fi
+  AGENTS_VENV="$AGENTS_ROOT/venvs"
+elif [[ -d "$BUNDLED_AGENTS_ROOT/agents-src" ]]; then
   AGENTS_SRC="$BUNDLED_AGENTS_ROOT/agents-src"
   AGENTS_VENV="$BUNDLED_AGENTS_ROOT/agents-venv"
 else

@@ -9,6 +9,7 @@ O projeto foi pensado para funcionar sem GPU dedicada, com desempenho melhor em 
 - Linux Mint Live com Cinnamon.
 - Launcher gráfico simples para abrir as ferramentas.
 - Menu Mintia Agents com OpenManus, Hermes Agent e DeerFlow, disponível no desktop e no modo texto, com fontes e runtimes embutidos offline.
+- Ícones separados para **Instalar/Atualizar** e **Executar Workspaces**, com verificação automática das dependências do sistema e Python 3.13.
 - Qwen2.5-Coder 7B em GGUF para texto e programação.
 - SD-Turbo via `stable-diffusion.cpp` para imagens 512×512.
 - Wan2.1 T2V 1.3B para vídeos curtos em 480p.
@@ -48,10 +49,11 @@ No Linux Mint, o driver NVIDIA deve estar instalado no sistema usado para execut
 2. Grave a ISO em um USB com Ventoy.
 3. Crie a persistência ext4 conforme a documentação de Ventoy e mantenha cerca de 8 GiB para configurações.
 4. Inicie pelo USB e abra `Mintia Workstation` no menu.
-5. Execute `Mintia Workstation → Baixar modelos` antes do primeiro uso.
-6. Os modelos ficam em `~/Mintia/models` ou na partição de dados detectada.
-7. Abra **Mintia Agents** para escolher OpenManus, Hermes Agent ou DeerFlow; os runtimes já estão na ISO. Atualizações opcionais ficam persistentes em `IA_DATA/agents` ou `~/Mintia/agents`.
-8. Pelo Windows, copie os pesos para `IA_DATA/MODELS_OFFLINE`; ao iniciar o Mintia eles serão copiados automaticamente para a área principal `models`.
+5. Na primeira vez, abra **Mintia — Instalar/Atualizar**. O instalador verifica pacotes nativos, instala Python 3.13 quando disponível ou baixa um runtime isolado via `uv`, e recria automaticamente venvs que estejam em Python incompatível.
+6. Depois, use **Mintia — Executar Workspaces**. Esse ícone não reinstala dependências; ele inicia os serviços locais e abre a interface disponível.
+7. No menu **Mintia Agents**, use a opção de autostart para iniciar os workspaces automaticamente no login.
+8. Execute `Mintia Workstation → Baixar modelos` antes do primeiro uso. Os modelos ficam em `~/Mintia/models` ou na partição de dados detectada.
+9. Pelo Windows, copie os pesos para `IA_DATA/MODELS_OFFLINE`; ao iniciar o Mintia eles serão copiados automaticamente para a área principal `models`.
 
 Também é possível executar os scripts diretamente:
 

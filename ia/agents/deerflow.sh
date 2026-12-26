@@ -12,8 +12,8 @@ export MINTIA_PROJECT_ROOT="$DATA_ROOT"
 cd "$REPO"
 if [[ "${1:-}" == '--local' ]]; then
   shift
-  VENV="/opt/ia/agents-venv/deerflow"
-  NODE="/opt/ia/node/bin/node"
+  VENV="$AGENTS_VENV/deerflow"
+  NODE="$MINTIA_ROOT/node/bin/node"
   [[ -x "$VENV/bin/python" ]] || agent_die 'Runtime Python do DeerFlow não está embutido.'
   [[ -x "$NODE" ]] || agent_die 'Runtime Node.js do DeerFlow não está embutido.'
   mkdir -p "$REPO/backend/.deer-flow" "$REPO/logs"

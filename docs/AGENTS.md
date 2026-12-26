@@ -6,6 +6,8 @@ O Mintia inclui um menu central para abrir OpenManus, Hermes Agent e DeerFlow. O
 - o menu gráfico do Cinnamon, pelos atalhos individuais;
 - o terminal, com `bash /opt/ia/agents/manager.sh`.
 
+Na primeira execução, use o ícone **Mintia — Instalar/Atualizar**. Ele instala as dependências nativas, garante Python 3.13 (via pacote do sistema ou `uv`) e recria ambientes que estejam usando uma versão incompatível. Depois da instalação, use **Mintia — Executar Workspaces**; esse atalho apenas executa os sistemas já preparados.
+
 Os projetos, fontes e runtimes dos três agentes já vêm embutidos na ISO em `/opt/ia`. A partição de dados continua sendo usada para configurações, projetos, saídas e modelos, em `IA_DATA` quando detectada, ou em `~/Mintia` como fallback.
 
 Os pesos dos modelos podem ser copiados diretamente pelo Windows para `IA_DATA/MODELS_OFFLINE`. Ao iniciar qualquer ferramenta do Mintia, essa pasta é sincronizada incrementalmente para `IA_DATA/models` (ou `~/Mintia/models`). A estrutura de subpastas é preservada, por exemplo `MODELS_OFFLINE/code/modelo.gguf` vira `models/code/modelo.gguf`.
@@ -16,6 +18,8 @@ Os pesos dos modelos podem ser copiados diretamente pelo Windows para `IA_DATA/M
 2. Escolha OpenManus, Hermes Agent ou DeerFlow.
 3. O menu aponta por padrão para o endpoint local do Mintia em `http://127.0.0.1:8080/v1`, usando o modelo configurado em `MINTIA_LLM_MODEL`.
 4. Para usar outro endpoint compatível com OpenAI, escolha **Configurar endpoint/modelo local** ou defina `MINTIA_LLM_BASE_URL` e `MINTIA_LLM_MODEL`.
+
+No menu de agentes, a opção **Alternar início automático** cria ou remove o autostart do usuário. Quando ativado, o DeerFlow é iniciado junto com a sessão gráfica e a interface local é aberta automaticamente.
 
 Os runtimes offline ficam em `/opt/ia/agents-venv`; somente os pesos dos modelos ficam fora da ISO. O fallback **Instalar/atualizar agentes** permanece disponível para atualizar fontes quando houver Internet.
 

@@ -5,6 +5,31 @@ install -d -m 0755 /opt/ia /opt/ia/bin /usr/local/share/applications
 cp -a /tmp/mintia/ia/. /opt/ia/
 chmod 0755 /opt/ia/*.sh
 chmod 0755 /opt/ia/bin/* 2>/dev/null || true
+find /opt/ia/agents -type f -name '*.sh' -exec chmod 0755 {} +
+
+cat > /usr/local/share/applications/mintia-install.desktop <<'DESKTOP'
+[Desktop Entry]
+Name=Mintia — Instalar/Atualizar
+Comment=Instalar Python compatível e todas as dependências da workstation
+Exec=x-terminal-emulator -e /opt/ia/install-workstation.sh
+Icon=system-software-update
+Terminal=false
+Type=Application
+Categories=System;Development;
+DESKTOP
+chmod 0644 /usr/local/share/applications/mintia-install.desktop
+
+cat > /usr/local/share/applications/mintia-run.desktop <<'DESKTOP'
+[Desktop Entry]
+Name=Mintia — Executar Workspaces
+Comment=Iniciar os workspaces locais de IA e abrir a interface
+Exec=x-terminal-emulator -e /opt/ia/start-workspaces.sh
+Icon=applications-development
+Terminal=false
+Type=Application
+Categories=Development;Utility;
+DESKTOP
+chmod 0644 /usr/local/share/applications/mintia-run.desktop
 
 cat > /usr/local/share/applications/mintia-workstation.desktop <<'DESKTOP'
 [Desktop Entry]
