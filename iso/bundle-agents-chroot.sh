@@ -7,6 +7,17 @@ VENV="$ROOT/agents-venv"
 CACHE=/tmp/mintia-agent-cache
 mkdir -p "$SRC" "$VENV" "$CACHE"
 
+PYTHON313="${MINTIA_BUNDLE_PYTHON:-}"
+if [[ -z "$PYTHON313" ]]; then
+  for candidate in /opt/ia/python/bin/python3.13 /usr/bin/python3.13 /usr/local/bin/python3.13; do
+    if [[ -x "$candidate" ]] && [[ "$("$candidate" -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")' 2>/dev/null || true)" == 3.13 ]]; then
+      PYTHON313="$candidate"
+      break
+    fi
+  done
+fi
+[[ -n "$PYTHON313" ]] || { echo 'ERRO: o bundle offline exige Python 3.13; python3 padrão não será usado.' >&2; exit 1; }
+
 fetch_tarball() {
   local name="$1" url="$2" target="$3"
   local archive="$CACHE/$name.tar.gz"
@@ -37,7 +48,7 @@ install_python_env() {
   local name="$1" dir="$2"
   local env="$VENV/$name"
   rm -rf "$env"
-  python3 -m venv --copies --without-pip "$env"
+  "$PYTHON313" -m venv --copies --without-pip "$env"
   curl --fail --location --retry 5 --output "$CACHE/get-pip.py" https://bootstrap.pypa.io/get-pip.py
   "$env/bin/python" "$CACHE/get-pip.py" --no-cache-dir
   "$env/bin/python" -m pip install --no-cache-dir --upgrade wheel setuptools
@@ -62,7 +73,7 @@ install_python_env hermes "$SRC/hermes"
 if [[ -f "$SRC/deerflow/backend/pyproject.toml" ]]; then
   env="$VENV/deerflow"
   rm -rf "$env"
-  python3 -m venv --copies --without-pip "$env"
+  "$PYTHON313" -m venv --copies --without-pip "$env"
   "$env/bin/python" "$CACHE/get-pip.py" --no-cache-dir
   "$env/bin/python" -m pip install --no-cache-dir --upgrade wheel setuptools
   "$env/bin/python" -m pip install --no-cache-dir --only-binary=:all: \

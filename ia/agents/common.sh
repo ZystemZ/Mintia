@@ -16,6 +16,12 @@ if [[ "${MINTIA_PERSISTENT_AGENTS:-}" == 1 || -f "$AGENTS_ROOT/.python313-ready"
 elif [[ -d "$BUNDLED_AGENTS_ROOT/agents-src" ]]; then
   AGENTS_SRC="$BUNDLED_AGENTS_ROOT/agents-src"
   AGENTS_VENV="$BUNDLED_AGENTS_ROOT/agents-venv"
+  # A ISO antiga pode conter venvs criados pelo python3 padrão (por exemplo,
+  # 3.14). Nunca execute esse runtime: force a instalação persistente 3.13.
+  bundled_python="$AGENTS_VENV/openmanus/bin/python"
+  if [[ -x "$bundled_python" && "$("$bundled_python" -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")' 2>/dev/null || true)" != 3.13 ]]; then
+    AGENTS_VENV="$AGENTS_ROOT/venvs"
+  fi
 else
   AGENTS_SRC="$AGENTS_ROOT/src"
   AGENTS_VENV="$AGENTS_ROOT/venvs"
