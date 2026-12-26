@@ -8,9 +8,9 @@ O Mintia inclui um menu central para abrir OpenManus, Hermes Agent e DeerFlow. O
 
 Na primeira execução, use o ícone **Mintia — Instalar/Atualizar**. Ele instala as dependências nativas, garante Python 3.13 (via pacote do sistema ou `uv`) e recria ambientes que estejam usando uma versão incompatível. Depois da instalação, use **Mintia — Executar Workspaces**; esse atalho apenas executa os sistemas já preparados.
 
-Os projetos, fontes e runtimes dos três agentes já vêm embutidos na ISO em `/opt/ia`. A partição de dados continua sendo usada para configurações, projetos, saídas e modelos, em `IA_DATA` quando detectada, ou em `~/Mintia` como fallback.
+Os projetos, fontes e runtimes dos três agentes já vêm embutidos na ISO em `/opt/ia`. O preparador do pendrive cria a partição exFAT `IA_DATA` para configurações, runtimes persistentes e modelos, além da partição exFAT `MINTIA_OUTPUTS`, que recebe todo o espaço restante para saídas e projetos. Sem essas partições, o Mintia usa `~/Mintia` como fallback.
 
-Os pesos dos modelos podem ser copiados diretamente pelo Windows para `IA_DATA/MODELS_OFFLINE`. Ao iniciar qualquer ferramenta do Mintia, essa pasta é sincronizada incrementalmente para `IA_DATA/models` (ou `~/Mintia/models`). A estrutura de subpastas é preservada, por exemplo `MODELS_OFFLINE/code/modelo.gguf` vira `models/code/modelo.gguf`.
+Os pesos dos modelos podem ser copiados diretamente pelo Windows para `IA_DATA/MODELS_OFFLINE`. Essa pasta é criada pelo preparador do pendrive. Ao iniciar qualquer ferramenta do Mintia, ela é sincronizada incrementalmente para `IA_DATA/models` (ou `~/Mintia/models`). A estrutura de subpastas é preservada, por exemplo `MODELS_OFFLINE/code/modelo.gguf` vira `models/code/modelo.gguf`.
 
 ## Primeira execução
 

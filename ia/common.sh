@@ -4,15 +4,42 @@ set -Eeuo pipefail
 MINTIA_ROOT="${MINTIA_ROOT:-/opt/ia}"
 DATA_ROOT="${MINTIA_DATA_ROOT:-}"
 
+mount_labeled_storage() {
+  local label device
+  command -v findmnt >/dev/null 2>&1 || return 0
+  command -v blkid >/dev/null 2>&1 || return 0
+  command -v udisksctl >/dev/null 2>&1 || return 0
+  for label in IA_DATA MODELS_OFFLINE MINTIA_OUTPUTS; do
+    findmnt -rn -S "LABEL=$label" >/dev/null 2>&1 && continue
+    device="$(blkid -t "LABEL=$label" -o device 2>/dev/null | head -n1 || true)"
+    [[ -b "$device" ]] || continue
+    udisksctl mount -b "$device" --no-user-interaction >/dev/null 2>&1 || true
+  done
+}
+
+mount_labeled_storage
+
 if [[ -z "$DATA_ROOT" ]]; then
-  for candidate in "$HOME/Mintia" "/media/$USER/IA_DATA" "/media/$USER/Mintia" "/mnt/IA_DATA" "/mnt/Mintia" "/run/mintia"; do
+  for candidate in "/media/$USER/IA_DATA" "/mnt/IA_DATA" "$HOME/Mintia" "/media/$USER/Mintia" "/mnt/Mintia" "/run/mintia"; do
     if [[ -d "$candidate" && -w "$candidate" ]]; then DATA_ROOT="$candidate"; break; fi
   done
 fi
 DATA_ROOT="${DATA_ROOT:-$HOME/Mintia}"
 MODEL_ROOT="${MINTIA_MODEL_ROOT:-$DATA_ROOT/models}"
-OUTPUT_ROOT="${MINTIA_OUTPUT_ROOT:-$DATA_ROOT/outputs}"
-OFFLINE_MODEL_ROOT="${MINTIA_OFFLINE_MODEL_ROOT:-$DATA_ROOT/MODELS_OFFLINE}"
+OUTPUT_ROOT="${MINTIA_OUTPUT_ROOT:-}"
+if [[ -z "$OUTPUT_ROOT" ]]; then
+  for candidate in "/media/$USER/MINTIA_OUTPUTS" "/mnt/MINTIA_OUTPUTS"; do
+    if [[ -d "$candidate" && -w "$candidate" ]]; then OUTPUT_ROOT="$candidate"; break; fi
+  done
+fi
+OUTPUT_ROOT="${OUTPUT_ROOT:-$DATA_ROOT/outputs}"
+OFFLINE_MODEL_ROOT="${MINTIA_OFFLINE_MODEL_ROOT:-}"
+if [[ -z "$OFFLINE_MODEL_ROOT" ]]; then
+  for candidate in "/media/$USER/MODELS_OFFLINE" "/mnt/MODELS_OFFLINE"; do
+    if [[ -d "$candidate" && -w "$candidate" ]]; then OFFLINE_MODEL_ROOT="$candidate"; break; fi
+  done
+fi
+OFFLINE_MODEL_ROOT="${OFFLINE_MODEL_ROOT:-$DATA_ROOT/MODELS_OFFLINE}"
 BIN_ROOT="${MINTIA_BIN_ROOT:-$HOME/bin}"
 
 mkdir -p "$MODEL_ROOT" "$OUTPUT_ROOT" "$OFFLINE_MODEL_ROOT" "$BIN_ROOT"

@@ -4,7 +4,13 @@ set -Eeuo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REAL_USER="${SUDO_USER:-${USER:-ubuntu}}"
 REAL_HOME="$(getent passwd "$REAL_USER" | cut -d: -f6 2>/dev/null || printf '/home/%s' "$REAL_USER")"
-DATA_ROOT="${MINTIA_DATA_ROOT:-$REAL_HOME/Mintia}"
+DATA_ROOT="${MINTIA_DATA_ROOT:-}"
+if [[ -z "$DATA_ROOT" ]]; then
+  for candidate in "/media/$REAL_USER/IA_DATA" "/mnt/IA_DATA" "$REAL_HOME/Mintia"; do
+    if [[ -d "$candidate" && -w "$candidate" ]]; then DATA_ROOT="$candidate"; break; fi
+  done
+fi
+DATA_ROOT="${DATA_ROOT:-$REAL_HOME/Mintia}"
 RUNTIME_ROOT="$DATA_ROOT/.mintia-runtime"
 MARKER="$DATA_ROOT/.mintia-installed"
 
@@ -22,7 +28,7 @@ install_system_packages() {
   export DEBIAN_FRONTEND=noninteractive
   log 'Atualizando índice de pacotes do sistema...'
   apt-get update
-  local packages=(ca-certificates curl git rsync build-essential pkg-config ffmpeg libgl1 libglib2.0-0 libsm6 libxext6 libxrender1 libgomp1 libstdc++6 python3-venv python3-pip)
+  local packages=(ca-certificates curl git rsync build-essential pkg-config ffmpeg libgl1 libglib2.0-0 libsm6 libxext6 libxrender1 libgomp1 libstdc++6 python3-venv python3-pip exfatprogs gdisk)
   if apt-cache show python3.13 >/dev/null 2>&1 && apt-cache show python3.13-venv >/dev/null 2>&1; then
     packages+=(python3.13 python3.13-venv python3.13-dev)
   fi
@@ -74,6 +80,12 @@ install_agents() {
   run_as_user 'bash /opt/ia/agents/install-agents.sh --python "$MINTIA_BOOTSTRAP_PYTHON" --yes'
 }
 
+install_graphics() {
+  [[ -x /opt/ia/install-gpu-drivers.sh ]] || { warn 'Instalador gráfico não encontrado; mantendo os drivers da ISO.'; return 0; }
+  log 'Verificando RTX 3060/NVIDIA e suporte AMD/Mesa do Ryzen...'
+  /opt/ia/install-gpu-drivers.sh || warn 'A instalação gráfica não concluiu; o fallback Mesa continua disponível.'
+}
+
 configure_autostart_default() {
   local config="$DATA_ROOT/config"
   install -d -o "$REAL_USER" -g "$(id -gn "$REAL_USER")" "$config"
@@ -90,6 +102,7 @@ if [[ "$PYTHON313" == */uv ]]; then
 else
   log "Python 3.13 encontrado em $PYTHON313"
 fi
+install_graphics
 install_agents
 configure_autostart_default
 install -d -o "$REAL_USER" -g "$(id -gn "$REAL_USER")" "$DATA_ROOT"

@@ -15,23 +15,28 @@ O projeto foi pensado para funcionar sem GPU dedicada, com desempenho melhor em 
 - Wan2.1 T2V 1.3B para vídeos curtos em 480p.
 - Detecção de CPU, RAM e GPU para mostrar avisos de desempenho.
 - Downloads retomáveis dos modelos.
-- Persistência separada dos modelos e das saídas.
+- Preparador de partições que cria `IA_DATA`, `MODELS_OFFLINE` e `MINTIA_OUTPUTS`.
+- Instalação automática do driver NVIDIA recomendado para RTX 3060, mantendo Mesa/AMD para o Ryzen 5 5600GT.
 - Workflow de GitHub Actions para remasterizar a ISO.
 
 ## Arquitetura do pendrive
 
-A experiência é um único USB inicializável, mas a ISO não embute os pesos dos modelos dentro do `filesystem.squashfs`. O pendrive contém:
+A ISO é o sistema inicializável; as áreas de dados são criadas depois no espaço livre do mesmo pendrive. O layout recomendado contém:
 
 ```text
 Mintia-USB/
-├── Mintia.iso                 # sistema Live customizado
-├── persistence.dat            # ext4, cerca de 8 GiB, somente configurações
-├── models/                    # modelos baixados pelo usuário
-├── outputs/                   # imagens, vídeos e projetos
-└── ventoy/                    # configuração de persistência, se usado
+├── partição de boot/ISO       # Linux Mint Live customizado ou Ventoy
+├── IA_DATA/                   # 8 GiB, exFAT, configurações e venvs persistentes
+│   ├── models/                # modelos ativos sincronizados
+│   └── config/
+├── MODELS_OFFLINE/            # 8 GiB, modelos copiados pelo Windows
+└── MINTIA_OUTPUTS/            # todo o espaço restante, exFAT
+    ├── images/
+    ├── videos/
+    └── projects/
 ```
 
-Essa separação reduz o tempo de boot, evita uma ISO de dezenas de gigabytes e preserva espaço para saídas. Uma ISO com todos os modelos pode ultrapassar limites de publicação do GitHub e é menos confiável em pendrive.
+O ícone **Mintia — Preparar partições do pendrive** cria `IA_DATA`, `MODELS_OFFLINE` e `MINTIA_OUTPUTS` no espaço livre depois que a ISO/Ventoy já foi gravada. O procedimento é destrutivo para o disco escolhido e exige confirmar o dispositivo inteiro. Uma ISO com todos os modelos pode ultrapassar limites de publicação do GitHub e é menos confiável em pendrive.
 
 ## Requisitos recomendados
 
@@ -47,13 +52,13 @@ No Linux Mint, o driver NVIDIA deve estar instalado no sistema usado para execut
 
 1. Baixe os volumes RAR4 publicados em uma Release (`Mintia.iso.rar`, `Mintia.iso.r00`, `Mintia.iso.r01`) e extraia a ISO no Windows com WinRAR ou 7-Zip, mantendo todos na mesma pasta.
 2. Grave a ISO em um USB com Ventoy.
-3. Crie a persistência ext4 conforme a documentação de Ventoy e mantenha cerca de 8 GiB para configurações.
-4. Inicie pelo USB e abra `Mintia Workstation` no menu.
-5. Na primeira vez, abra **Mintia — Instalar/Atualizar**. O instalador verifica pacotes nativos, instala Python 3.13 quando disponível ou baixa um runtime isolado via `uv`, e recria automaticamente venvs que estejam em Python incompatível.
-6. Depois, use **Mintia — Executar Workspaces**. Esse ícone não reinstala dependências; ele inicia os serviços locais e abre a interface disponível.
-7. No menu **Mintia Agents**, use a opção de autostart para iniciar os workspaces automaticamente no login.
-8. Execute `Mintia Workstation → Baixar modelos` antes do primeiro uso. Os modelos ficam em `~/Mintia/models` ou na partição de dados detectada.
-9. Pelo Windows, copie os pesos para `IA_DATA/MODELS_OFFLINE`; ao iniciar o Mintia eles serão copiados automaticamente para a área principal `models`.
+3. Inicie pelo USB e abra **Mintia — Preparar partições do pendrive** para criar `IA_DATA` (8 GiB), `MODELS_OFFLINE` (8 GiB) e `MINTIA_OUTPUTS` com o espaço restante.
+4. Depois que o script concluir, reinicie ou reconecte o pendrive para o Windows montar as três partições.
+5. Na primeira vez, abra **Mintia — Instalar/Atualizar**. O instalador verifica pacotes nativos, instala Python 3.13 quando disponível ou baixa um runtime isolado via `uv`, recria venvs incompatíveis e instala o driver NVIDIA recomendado quando detectar a RTX 3060.
+6. O suporte Mesa/Vulkan do Radeon integrado do Ryzen 5 5600GT permanece como fallback. Drivers gráficos podem exigir reinicialização e dependem do kernel/Secure Boot da máquina.
+7. Depois, use **Mintia — Executar Workspaces**. Esse ícone não reinstala dependências; ele inicia os serviços locais e abre a interface disponível.
+8. No menu **Mintia Agents**, use a opção de autostart para iniciar os workspaces automaticamente no login.
+9. Pelo Windows, copie os pesos diretamente para `MODELS_OFFLINE`; ao iniciar o Mintia eles serão copiados automaticamente para `IA_DATA/models`. As imagens, vídeos e projetos são salvos em `MINTIA_OUTPUTS`.
 
 Também é possível executar os scripts diretamente:
 

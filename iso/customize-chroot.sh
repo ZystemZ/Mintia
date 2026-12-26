@@ -7,6 +7,18 @@ chmod 0755 /opt/ia/*.sh
 chmod 0755 /opt/ia/bin/* 2>/dev/null || true
 find /opt/ia/agents -type f -name '*.sh' -exec chmod 0755 {} +
 
+cat > /usr/local/share/applications/mintia-prepare-pendrive.desktop <<'DESKTOP'
+[Desktop Entry]
+Name=Mintia — Preparar partições do pendrive
+Comment=Criar IA_DATA e MINTIA_OUTPUTS no espaço livre do pendrive
+Exec=x-terminal-emulator -e /opt/ia/prepare-pendrive.sh
+Icon=drive-removable-media
+Terminal=false
+Type=Application
+Categories=System;Utility;
+DESKTOP
+chmod 0644 /usr/local/share/applications/mintia-prepare-pendrive.desktop
+
 cat > /usr/local/share/applications/mintia-install.desktop <<'DESKTOP'
 [Desktop Entry]
 Name=Mintia — Instalar/Atualizar
